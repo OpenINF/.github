@@ -35,7 +35,7 @@
     "@tsconfig/node-lts": "24.0.1",
     "@types/node": "26.6.11",
     "@yarnpkg/shell": "4.1.4",
-    "cspell": "10.5.2",
+    "cspell": "10.6.0",
     "dprint": "0.65.0",
     "editorconfig-checker": "7.0.0",
     "markdown-it-abbr": "2.0.0",
