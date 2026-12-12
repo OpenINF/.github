@@ -71,6 +71,7 @@ openinf
 openpgp
 ossf
 recompiles
+Rekor
 remarkrc
 Renovatebot
 renovaterc
@@ -89,6 +90,7 @@ Semgrep
 semgrep
 Servagility
 signingkey
+Sigstore
 sissel
 siteify
 sitewide
