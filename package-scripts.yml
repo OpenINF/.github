@@ -19,6 +19,7 @@ scripts:
     # and verify.all runs everything in that directory.
     pullRequest: node build/tasks/verify-pull-request.mts
     runtimes: node build/tasks/verify/verify-runtimes.mts
+    security: node build/tasks/verify/verify-security.mts
     spelling: node build/tasks/verify/verify-spelling.mts
     toml: node build/tasks/verify/verify-toml.mts
     ts: node build/tasks/verify/verify-ts.mts
