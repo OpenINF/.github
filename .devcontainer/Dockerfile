@@ -8,8 +8,8 @@ FROM mcr.microsoft.com/devcontainers/typescript-node:5-24-trixie@sha256:4c09888a
 
 # Debian drops superseded versions from the archive, so an apt pin breaks the
 # build at the first security update, and nothing here tracks them the way
-# renovate tracks the rest. Two pragmas because DeepSource and Codacy's
-# hadolint each read only their own.
+# renovate tracks the rest. Two pragmas because DeepSource and hadolint (run
+# by CodeRabbit) each read only their own.
 # skipcq: DOK-DL3008
 # hadolint ignore=DL3008
 RUN apt-get update \
