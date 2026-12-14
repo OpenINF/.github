@@ -4,10 +4,10 @@
   "author": "The OpenINF Authors & Friends",
   "private": true,
   "description": "Org-level default metadata & community health files",
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.27.0",
   "engines": {
-    "node": "26.14.0",
-    "pnpm": "12.25.1"
+    "node": "26.15.0",
+    "pnpm": "12.27.0"
   },
   "exports": {
     "./build/adr": "./build/shared/adr.mts",
@@ -31,13 +31,13 @@
     "test": "nps test"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@isaacs/catcher": "1.0.4",
     "@tsconfig/node-lts": "24.0.1",
     "@types/node": "26.6.11",
     "@yarnpkg/shell": "4.1.4",
     "cspell": "10.6.0",
-    "dprint": "0.65.0",
+    "dprint": "0.66.2",
     "editorconfig-checker": "7.0.0",
     "eslint-plugin-xss": "0.1.12",
     "markdown-it-abbr": "2.0.0",
@@ -50,7 +50,7 @@
     "markdownlint-cli2-formatter-default": "0.0.6",
     "nps": "5.10.0",
     "oxlint": "1.96.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "remark": "15.0.1",
     "remark-cli": "12.0.1",
     "remark-frontmatter": "5.0.0",
