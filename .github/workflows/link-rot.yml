@@ -19,9 +19,9 @@ on:
     - cron: '0 5 * * 4'
   workflow_dispatch:
 
-permissions:
-  contents: read
-  issues: write
+# Nothing by default. Each job asks for its own, so the one that installs
+# never holds a token that can write.
+permissions: {}
 
 # A scheduled run and a hand-started one should not both file the same report.
 concurrency:
@@ -29,9 +29,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Installing runs dependencies' lifecycle scripts, and the check runs their
+  # code, so this job can only read. Whatever they left behind on the runner
+  # -- a `gh` earlier on the PATH, an edited action waiting to run as a post
+  # step -- would otherwise inherit a token that can write issues. It hands
+  # its report on as an artifact instead of filing it.
   check:
     name: Check links
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      dead: ${{ steps.check.outputs.dead }}
+      report: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - name: Check out project repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -91,10 +101,51 @@ jobs:
           # other.
           echo "dead=$(( (code & 1) != 0 ))" >> "$GITHUB_OUTPUT"
           echo "unchecked=$(( (code & 2) != 0 ))" >> "$GITHUB_OUTPUT"
-      - name: Say so, once
+      # Not a failure. A host that would not answer is not this project's
+      # problem to fix, and failing here weekly would teach everyone to ignore
+      # a workflow that is usually right.
+      - name: Note what could not be checked
+        if: always() && steps.check.outputs.unchecked == '1'
+        run: echo '::notice::some links could not be checked; see the log'
+      # Handed on by ID, and an artifact's ID belongs to that one upload, so
+      # the job below files this report and no other.
+      - name: Hand the report to the job below
+        id: upload
         if: steps.check.outputs.dead == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: link-rot-report
+          path: report.md
+          # Re-running every job keeps the run, and an earlier attempt's
+          # upload under this name would otherwise refuse this one. The job
+          # below reads the ID of whichever upload this attempt made.
+          overwrite: true
+          if-no-files-found: error
+          # Until the next weekly run reports afresh.
+          retention-days: 7
+
+  # Only this job can write, and it checks nothing out and installs nothing:
+  # it runs the runner's own `gh` and the pinned download action. What it
+  # files is a report the job above wrote, so the most that job can reach is
+  # the text of one issue.
+  report:
+    name: Report dead links
+    needs: check
+    if: needs.check.outputs.dead == '1'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Take the report
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.check.outputs.report }}
+          path: ${{ runner.temp }}/report
+      - name: Say so, once
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Nothing is checked out, so `gh` has no remote to read this from.
+          GH_REPO: ${{ github.repository }}
           TITLE: 🔗 a link in this project leads nowhere
         run: |
           # Matched against the open issues themselves rather than through
@@ -113,14 +164,8 @@ jobs:
             echo 'These were followed and did not arrive anywhere. Decide'
             echo 'where each should point, or take the sentence out.'
             echo
-            cat report.md
-          } > body.md
+            cat "$RUNNER_TEMP/report/report.md"
+          } > "$RUNNER_TEMP/body.md"
 
-          gh issue create --title "$TITLE" --body-file body.md \
+          gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/body.md" \
             --label '📖 Category: Documentation'
-      # Not a failure. A host that would not answer is not this project's
-      # problem to fix, and failing here weekly would teach everyone to ignore
-      # a workflow that is usually right.
-      - name: Note what could not be checked
-        if: always() && steps.check.outputs.unchecked == '1'
-        run: echo '::notice::some links could not be checked; see the log'
