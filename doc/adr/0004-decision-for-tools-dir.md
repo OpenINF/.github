@@ -1,22 +1,23 @@
 ---
 adr_name: ADR 0004
-title: Maintenance Scripts in a Top-Level tools/
+title: Package Scripts in a Top-Level tools/
 date: 2024-01-26T23:45:00-08:00
-updated: 2026-09-24T23:00:00-08:00
+updated: 2026-12-26T16:00:00-08:00
 status: Approved
 ---
 
 ## Problem Statement
 
 A repository collects scripts that are not its product: generators, metadata
-fixers, helpers a maintainer runs by hand. Without a place of their own, they
-end up in the repository root, next to the source they act on, or wherever their
-first author happened to be working.
+fixers, checks on its packages, helpers a maintainer runs by hand. Without a
+place of their own, they end up in the repository root, next to the source they
+act on, or wherever their first author happened to be working.
 
 ## Context
 
 [ADR 0003][] gives `build/` the code that builds, checks and lands a repository.
-That leaves the scripts that do none of those.
+Its shared parts are copied between repositories, so it is no place for scripts
+that only make sense next to one repository's packages.
 
 In a monorepo ([ADR 0002][]) such a script usually acts on every package at
 once. A script that rewrites the metadata every package has to agree on, for
@@ -30,13 +31,17 @@ development scripts in a top-level `tools/` directory.
 
 ## Decision
 
-Scripts that help develop or maintain a repository, but that its build, checks
-and commit queue do not run, go in a top-level `tools/` directory.
+Scripts that generate from, check or release a repository's packages go in a
+top-level `tools/` directory. It makes no difference whether CI or a maintainer
+runs them. A script that looks after the repository itself goes in `build/`,
+also when a maintainer runs it by hand.
 
 ## Results
 
-What CI runs is in `build/`, and what a maintainer runs by hand is in `tools/`.
-Knowing which kind of script something is tells a contributor where to find it.
+What looks after the repository is in `build/`, and what looks after its
+packages is in `tools/`. Knowing what a script acts on tells a contributor where
+to find it. A repository with no packages may not need a `tools/` directory at
+all.
 
 <!-- BEGIN LINK DEFINITIONS -->
 

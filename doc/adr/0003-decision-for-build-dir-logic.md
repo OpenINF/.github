@@ -2,7 +2,7 @@
 adr_name: ADR 0003
 title: Build Logic in a Top-Level build/, Build Output in Each Package's dist/
 date: 2023-05-11T13:00:00-08:00
-updated: 2026-09-24T23:00:00-08:00
+updated: 2026-12-26T16:00:00-08:00
 status: Approved
 ---
 
@@ -35,6 +35,9 @@ top-level `build/` directory, with the entry points in `build/tasks/` and the
 modules they share in `build/shared/`. Each package writes its build output to
 `dist/` in its own directory, and git ignores it.
 
+Scripts that act on the repository's packages, such as a check that every
+package has to pass, go in `tools/` instead ([ADR 0004][]).
+
 ## Results
 
 Every repository keeps its build logic in the same place, so the shared parts
@@ -46,6 +49,7 @@ Build output never shows up in a diff. A package's `exports` map points into its
 
 <!-- BEGIN LINK DEFINITIONS -->
 
+[ADR 0004]: 0004-decision-for-tools-dir.md
 [Chromium]: https://source.chromium.org/chromium/chromium/src/+/main:build/
 [Firefox]: https://searchfox.org/mozilla-central/source/build
 
