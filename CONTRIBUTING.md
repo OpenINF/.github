@@ -116,11 +116,11 @@ under the licenses the project offers. A project says which those are in three
 places, and the three agree.
 
 The [`LICENSE`][] path at the root of the repository holds the license texts. A
-project offering one license has a single file; a project offering several has a
-directory holding one file each. Either way a file is named for the license’s
-[SPDX identifier][spdx-list] and ends in `.txt`, and its contents are the text
-SPDX publishes, copied from [`spdx/license-list-data`][spdx-text] rather than
-retyped.
+project offering one license has a single file by that name, which GitHub and
+npm both look for. A project offering several has a directory holding one file
+each, named for the license’s [SPDX identifier][spdx-list] and ending in `.txt`.
+Either way the contents are the text SPDX publishes, copied from
+[`spdx/license-list-data`][spdx-text] rather than retyped.
 
 Those texts arrive with placeholders in them. MIT opens on
 `Copyright (c) <year> <copyright holders>`, and a copy that still says that
@@ -157,8 +157,7 @@ please file a GitHub issue with details of what you’d like to see documented.
 ## Questions or Thoughts?
 
 Support requests (e.g., asking questions) or feedback (e.g., constructive
-criticism) may be directed to the [`@OpenINF`][twitter-account] support account
-on Twitter.
+criticism) go to the channels in [`SUPPORT.md`][].
 
 ## Additional Resources
 
@@ -278,6 +277,9 @@ Please see the [`SECURITY.md`][] file.
 [`SECURITY.md`]:
   https://github.com/OpenINF/.github/blob/HEAD/SECURITY.md
   'Instructions on how to report security vulnerabilities for this project'
+[`SUPPORT.md`]:
+  https://github.com/OpenINF/.github/blob/HEAD/SUPPORT.md
+  'Where to get help on this project'
 [Changesets]: https://github.com/changesets/changesets
 [commit-messages]: https://open.inf.is/docs/handbook/style/commit-messages/
 [contrib-license]:
@@ -291,7 +293,6 @@ Please see the [`SECURITY.md`][] file.
   https://github.com/search?q=org%3Aopeninf+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22
 [i-help]:
   https://github.com/search?q=org%3Aopeninf+is%3Aissue+is%3Aopen+label%3A%22help+wanted%22
-[twitter-account]: https://twitter.com/OpenINF
 [GitHub issue]:
   http://help.github.com/en/github/managing-your-work-on-github/creating-an-issue
 [pr-help]:

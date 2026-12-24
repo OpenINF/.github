@@ -1,9 +1,29 @@
 # Vision[^1]
 
+Software should show its work.
+
 The main motivations of OpenINF are to empower the open source community with
 tools to aggregate, curate, disseminate, and apply information derived from
 diverse sources through the establishment of friendly, open, community-oriented
 development processes.
+
+You can read the code of almost any open source project. It is much harder to
+find out what that code really checks, how a change was made, who reviewed it,
+and whether the package you installed is the one that was built. That is
+information too, and it is the information developers need most.
+
+We start with our own:
+
+- **Code that explains itself.** Every type guard in the SDK says, in plain
+  words, what it tests. The same words become the error message when a value
+  does not fit.
+- **Changes with receipts.** Changes land with a signed record: the checks that
+  ran, the reviews they got, and what the author declared, AI help included.
+- **Packages with proof.** Releases are built in public and signed, so npm can
+  tell you whether what you installed is what we built.
+
+One day, software that can't show its work will seem as strange as open source
+with no source.
 
 <!-- BEGIN LINK DEFINITIONS -->
 
