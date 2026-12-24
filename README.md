@@ -17,8 +17,8 @@
 
 <br />
 
-[!['View on npm (coming soon)'][npm-badge--shields]][npm-badge-url]
-[!['License: MIT/Apache-2.0'][license-badge--shields]][license-badge-url]
+[!['View on npm'][npm-badge--shields]][npm-badge-url]
+[!['License: MIT/Apache-2.0/BlueOak-1.0.0'][license-badge--shields]][license-badge-url]
 
 </div>
 
@@ -38,7 +38,6 @@ Thanks!
 
 [![Lint and test][lint-badge-img]][lint-badge-url]
 [![Code Style: Prettier][prettier-badge]][prettier-url]
-[![Chat on Matrix][matrix-badge--shields]][matrix-url]
 
 </div>
 
@@ -166,7 +165,7 @@ but can't do it yourself, please let us know by [opening an issue][].
 
 <br />
 
-This project is licensed under either of the following:
+This project is licensed under any of the following:
 
 - [The MIT License](https://opensource.org/licenses/MIT)
 - [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
@@ -243,14 +242,8 @@ The [SPDX](https://spdx.dev) license identifier for this project is
   https://img.shields.io/badge/license-MIT%2FApache--2.0%2FBlueOak--1.0.0-blue.svg?logo=github
   'License: MIT/Apache 2.0/BlueOak 1.0.0'
 [license-badge-url]: #license 'License: MIT/Apache 2.0/BlueOak 1.0.0'
-[matrix-badge--shields]:
-  https://img.shields.io/badge/matrix-join%20chat-%2346BC99?logo=matrix
-  'Chat on Matrix'
-[matrix-url]:
-  https://matrix.to/#/%23openinf-space:matrix.org
-  "You're invited to talk on Matrix"
 [npm-badge--shields]:
-  https://img.shields.io/badge/packages-6-2a2a2a.svg?logo=npm
+  https://img.shields.io/badge/npm-%40openinf-2a2a2a.svg?logo=npm
   'View our packages on npm'
 [npm-badge-url]:
   https://www.npmjs.com/org/openinf

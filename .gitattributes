@@ -7,6 +7,5 @@
 build/**                linguist-generated=false
 doc/**                  linguist-documentation
 lib/**                  linguist-generated=true
-OWNERS                  diff=json5 linguist-language=json5
 tsconfig.json           diff=jsonc linguist-language=jsonc
 tsconfig.*.json         diff=jsonc linguist-language=jsonc
