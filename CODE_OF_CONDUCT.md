@@ -26,6 +26,6 @@ accounts. Harassment is not tolerated, including outside our public channels.
 [^1]:
     <https://help.github.com/en/github/building-a-strong-community/adding-a-code-of-conduct-to-your-project>
 
-[email us]: mailto:code@open.inf.is
+[email us]: mailto:code@inf.is
 
 <!-- END LINK DEFINITIONS -->
