@@ -3,8 +3,9 @@
 # See: https://git-scm.com/docs/gitmailmap
 # Names should be added to this file as:
 #     Name <email address>, YYYY.
+# Leave the address out if there is none that works.
 
-Derek Lewis <dereknongeneric@open.inf.is>, 2023.
-Milena Mitrovic <emmitrovic@open.inf.is>, 2023.
-Sora Morimoto <smorimoto@open.inf.is>, 2023.
-Jorge Bucaran <jorgebucaran@open.inf.is>, 2023.
+Derek Lewis <DerekNonGeneric@inf.is>, 2023.
+Milena Mitrovic, 2023.
+Sora Morimoto, 2023.
+Jorge Bucaran, 2023.
