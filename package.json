@@ -43,6 +43,7 @@
     "eslint-plugin-regexp": "3.3.3",
     "eslint-plugin-security": "4.2.1",
     "eslint-plugin-xss": "0.1.12",
+    "fast-check": "4.11.1",
     "markdown-it-abbr": "2.0.0",
     "markdown-it-anchor": "10.1.0",
     "markdown-it-footnote": "4.0.0",
