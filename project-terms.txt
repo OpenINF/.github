@@ -50,11 +50,13 @@ itemscope
 itemtype
 jorgebucaran
 jsonify
+katex
 Katjana
 keygen
 Kosic
 lede
 middot
+minimatch
 nistp
 noarchive
 noindex
