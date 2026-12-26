@@ -152,14 +152,16 @@ const ASSISTED_BY_VALUE = /^[^\s:]+:\S+( \S+)*$/;
  * own trailing whitespace along, because two runs of `\s*` side by side can
  * split the same spaces between them every possible way: a long run of them
  * after a `[bot]`, with something else at the end, took time quadratic in
- * its length to refuse.
+ * its length to refuse. The address stops at the next `<` as well as at its
+ * `>`: read on to the end, an unclosed one after every `[bot]` in a value
+ * cost time quadratic in its length the same way.
  *
  * An agent whose integration commits as a `[bot]` account needs no name here.
  * Renovate and Dependabot are out of reach either way: their commits are
  * skipped whole, so their own `[bot]` co-authors are not this check's business.
  */
 const TOOL_IDENTITY =
-  /\[bot](?=@|\s*(?:<[^>]*>\s*)?$)|\bnoreply@(?:anthropic|openai)\.com\b|\b(?:aider|chatgpt|claude|codex|copilot|cursor)\b/i;
+  /\[bot](?=@|\s*(?:<[^<>]*>\s*)?$)|\bnoreply@(?:anthropic|openai)\.com\b|\b(?:aider|chatgpt|claude|codex|copilot|cursor)\b/i;
 
 /**
  * A reviewer is someone the lander found approving on GitHub, written as their
@@ -168,7 +170,7 @@ const TOOL_IDENTITY =
  * count -- a `[bot]` account, or an assistant's own no-reply address.
  */
 const REVIEWER_TOOL_IDENTITY =
-  /\[bot](?=@|\s*(?:<[^>]*>\s*)?$)|\bnoreply@(?:anthropic|openai)\.com\b/i;
+  /\[bot](?=@|\s*(?:<[^<>]*>\s*)?$)|\bnoreply@(?:anthropic|openai)\.com\b/i;
 
 /** git folds a trailer whose value runs onto an indented line beneath it. */
 export const CONTINUATION_LINE = /^\s/;
