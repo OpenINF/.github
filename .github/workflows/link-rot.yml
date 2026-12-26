@@ -58,10 +58,7 @@ jobs:
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # The task imports `glob` from build/utils, which imports
       # @isaacs/catcher and @yarnpkg/shell, so the dependencies have to be
-      # here. This step said they did not and there was nothing to install;
-      # the job then died at the import with ERR_MODULE_NOT_FOUND, and because
-      # a non-zero exit sets the `dead` bit below, it filed a report with an
-      # empty body rather than failing visibly.
+      # here.
       - name: Install
         run: |
           pnpm --version
@@ -87,9 +84,8 @@ jobs:
           #
           # Checked because the two are otherwise the same answer: node exits
           # 1 on an uncaught exception and `DEAD` is also 1, so a task that
-          # died on its first import read as a dead link and filed a report
-          # with nothing in it. Failing loudly here is what that should have
-          # done.
+          # dies on its first import would read as a dead link and file a
+          # report with nothing in it.
           if [ "${code}" -gt 3 ] || [ ! -s report.md ]; then
             echo "::error title=The link check did not run::It exited ${code}"
             exit 1

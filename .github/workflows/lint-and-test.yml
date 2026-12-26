@@ -50,16 +50,15 @@ jobs:
       # Everything, on every pull request, rather than a per-language subset
       # chosen by which files changed.
       #
-      # The subset was chosen by a paths filter, and the tasks that belong to
-      # no language -- spelling, filenames, file modes, EditorConfig, the unit
-      # tests -- sat behind the same gate as the ones that do. A pull request
-      # touching only Markdown skipped all five, so a misspelling could land
-      # green and turn main red on the push that followed it, which is the one
+      # Some tasks belong to no language: spelling, filenames, file modes,
+      # EditorConfig, the unit tests. Behind a paths filter, a pull request
+      # touching only Markdown would skip them, so a misspelling could land
+      # green and turn main red on the push that follows it, which is the one
       # place nothing is watching.
       #
-      # Filtering bought six seconds: an 18-second run against a 24-second one,
-      # both of them mostly checkout, node and install. That is not worth a
-      # class of change that passes review and breaks the branch it lands on.
+      # A filter would save a few seconds of a run that is mostly checkout,
+      # node and install. That is not worth a class of change that passes
+      # review and breaks the branch it lands on.
       - name: Test
         # verify.validForEC fetches the editorconfig-checker binary from the
         # GitHub API on first use, and node_modules is new on every run here.
