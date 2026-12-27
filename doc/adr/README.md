@@ -14,7 +14,7 @@ that applies to one project belongs in that project's own `doc/adr` directory.
 | [0001][] | Record Architecture Decisions in a Numbered Log                         | Final    |
 | [0002][] | Keep Every OpenINF Package in One Repository                            | Approved |
 | [0003][] | Build Logic in a Top-Level build/, Build Output in Each Package's dist/ | Approved |
-| [0004][] | Maintenance Scripts in a Top-Level tools/                               | Approved |
+| [0004][] | Package Scripts in a Top-Level tools/                                   | Approved |
 
 ## Adding one
 
