@@ -6,12 +6,10 @@ guidelines to help you contribute to this project.
 Whether you’re finding bugs, adding new capabilities, fixing anything broken, or
 improving documentation, get started by submitting an issue or pull request.
 
-This project uses the following tools to organize discussion.
-
-- **Issue tracker:** For discussing issues related to the project.
-- **Pull requests:** For discussing and reviewing changes that are in progress.
-- **Synchronous chat channel:** For casual conversation, collaboration, quick
-  exchanges, and questions.
+This project uses an issue tracker to discuss issues related to the project, and
+pull requests to discuss and review changes that are in progress. A synchronous
+chat channel is there for casual conversation, collaboration, quick exchanges,
+and questions.
 
 ## Issue Tracker
 

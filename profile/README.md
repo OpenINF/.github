@@ -16,14 +16,15 @@ OpenINF builds open source tools to aggregate, curate, disseminate, and apply
 information. We also publish how our own tools are made: what they check, how
 each change was reviewed, and where AI helped.
 
-- **Code that explains itself:** [the SDK][sdk] is a set of small TypeScript
-  packages. Every type guard says, in plain words, what it tests, and the error
-  messages are built from it.
-- **Changes with receipts:** [change receipts][receipts] are signed records of
-  how changes to our repositories landed, with the checks that ran, the reviews
-  they got, and what their authors declared, AI help included.
-- **Docs in the open:** [the portal][portal] has the API reference, the news,
-  and the handbook we write by.
+[The SDK][sdk] is a set of small TypeScript packages. Every type guard in it
+says, in plain words, what it tests, and the error messages are built from it.
+
+Our [change receipts][receipts] are signed records of how changes to our
+repositories landed, with the checks that ran, the reviews they got, and what
+their authors declared, AI help included.
+
+[The portal][portal] has the API reference, the news, and the handbook we write
+by.
 
 ### Take part
 
